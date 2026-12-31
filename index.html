@@ -1,0 +1,20 @@
+<!doctype html><html lang="az"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>İz və Söz — Kitabxana və detektiv oyunlar</title><link rel="stylesheet" href="iz-ve-soz.css"></head>
+<body id="top"><header><div class="wrap bar"><a class="logo" href="index.html"><svg viewBox="0 0 40 36" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 9Q12 2 2 5V29Q12 26 20 33Q28 26 38 29V5Q28 2 20 9V33M7 11L15 14M7 17L15 20M25 14L33 11M25 20L33 17"/></svg>İZ VƏ SÖZ</a><nav><a class="on" href="index.html">Ana səhifə</a><a href="kitabxana/index.html">Kitabxana</a><a href="#dosye">Detektiv</a></nav></div></header>
+<main><section class="hero"><div class="wrap"><small>ƏDƏBİYYAT &nbsp; / &nbsp; DETEKTİV</small><h1>Hər sətirdə<br>bir <em>iz</em> var.</h1><p>Sevdiyin kitabı oxu, ya da bir sirrin ardınca düş.</p>
+<form action="kitabxana/index.html"><input type="search" aria-label="Kitab və ya müəllif" placeholder="Kitab və ya müəllif axtar" name="q"><button>Axtar</button></form></div></section>
+<section class="wrap"><div class="bar"><h2>Yeni kitablar</h2><a class="more" href="kitabxana/index.html">Bütün kitablar</a></div><div id="titles"></div></section>
+<section class="wrap" id="dosye"><h2>Gizli dosye</h2><div class="cases"><a href="detektiv/index.html"><small>№ 001 &nbsp; / &nbsp; ASAN</small><h3>Son kadr</h3><span>İşə başla</span></a><a href="detektiv/index.html?is=2"><small>№ 002 &nbsp; / &nbsp; ORTA</small><h3>Sonuncu sərnişin</h3><span>İşə başla</span></a></div></section></main>
+<footer class="wrap bar">İz və Söz <a href="#top">Yuxarı qayıt</a></footer>
+<script src="books.js"></script><script>
+const shelf=document.getElementById('titles')
+myBooks.slice(0,4).forEach((book,i)=>{
+ const card=document.createElement('a')
+ card.href=book.pdf;card.target='_blank';card.rel='noopener'
+ const cover=document.createElement('div'),title=document.createElement('b'),author=document.createElement('p')
+ title.textContent=book.title;author.textContent=book.author
+ if(book.cover){const img=new Image();img.alt=book.title;img.src=book.cover;cover.append(img)}
+ else{const badge=document.createElement('span');badge.textContent='◆';cover.append(badge,book.title)}
+ const sub=document.createElement('span');sub.textContent='PDF · '+book.language
+ card.append(cover,sub,title,author);shelf.append(card)
+})
+</script></body></html>
